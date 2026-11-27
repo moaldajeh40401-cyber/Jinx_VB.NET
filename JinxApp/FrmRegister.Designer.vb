@@ -22,6 +22,7 @@ Partial Class FrmRegister
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Me.pnlTitle = New System.Windows.Forms.Panel()
         Me.cbMin = New Guna.UI2.WinForms.Guna2ControlBox()
         Me.cbClose = New Guna.UI2.WinForms.Guna2ControlBox()
@@ -29,13 +30,17 @@ Partial Class FrmRegister
         Me.pnlDot = New System.Windows.Forms.Panel()
         Me.pnlRight = New System.Windows.Forms.Panel()
         Me.pnlRegister = New System.Windows.Forms.Panel()
+        Me.cbRole = New Guna.UI2.WinForms.Guna2ComboBox()
+        Me.lblRole = New System.Windows.Forms.Label()
+        Me.Guna2TextBox3 = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.lblName = New System.Windows.Forms.Label()
         Me.lblLinkToLogin = New System.Windows.Forms.LinkLabel()
         Me.btnCreateAcc = New Guna.UI2.WinForms.Guna2Button()
         Me.checkTerms = New Guna.UI2.WinForms.Guna2CheckBox()
         Me.txtRegPwd = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2TextBox2 = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblPwd = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
+        Me.lblEmail = New System.Windows.Forms.Label()
         Me.lblRegMsg = New System.Windows.Forms.Label()
         Me.lblRegTitle = New System.Windows.Forms.Label()
         Me.pnlLeft = New System.Windows.Forms.Panel()
@@ -61,10 +66,7 @@ Partial Class FrmRegister
         Me.lblLogo = New System.Windows.Forms.Label()
         Me.crclOuter = New Guna.UI2.WinForms.Guna2Panel()
         Me.crclInner = New Guna.UI2.WinForms.Guna2Panel()
-        Me.lblName = New System.Windows.Forms.Label()
-        Me.Guna2TextBox3 = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.lblRole = New System.Windows.Forms.Label()
-        Me.cbRole = New Guna.UI2.WinForms.Guna2ComboBox()
+        Me.dcMoveReg = New Guna.UI2.WinForms.Guna2DragControl(Me.components)
         Me.pnlTitle.SuspendLayout()
         Me.pnlRight.SuspendLayout()
         Me.pnlRegister.SuspendLayout()
@@ -85,7 +87,7 @@ Partial Class FrmRegister
         Me.pnlTitle.Controls.Add(Me.pnlDot)
         Me.pnlTitle.Dock = System.Windows.Forms.DockStyle.Top
         Me.pnlTitle.Location = New System.Drawing.Point(0, 0)
-        Me.pnlTitle.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.pnlTitle.Margin = New System.Windows.Forms.Padding(4)
         Me.pnlTitle.Name = "pnlTitle"
         Me.pnlTitle.Size = New System.Drawing.Size(1000, 42)
         Me.pnlTitle.TabIndex = 1
@@ -98,7 +100,7 @@ Partial Class FrmRegister
         Me.cbMin.HoverState.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.cbMin.IconColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
         Me.cbMin.Location = New System.Drawing.Point(905, 0)
-        Me.cbMin.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.cbMin.Margin = New System.Windows.Forms.Padding(4)
         Me.cbMin.Name = "cbMin"
         Me.cbMin.Size = New System.Drawing.Size(49, 42)
         Me.cbMin.TabIndex = 0
@@ -110,7 +112,7 @@ Partial Class FrmRegister
         Me.cbClose.HoverState.FillColor = System.Drawing.Color.FromArgb(CType(CType(232, Byte), Integer), CType(CType(17, Byte), Integer), CType(CType(35, Byte), Integer))
         Me.cbClose.IconColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
         Me.cbClose.Location = New System.Drawing.Point(951, 0)
-        Me.cbClose.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.cbClose.Margin = New System.Windows.Forms.Padding(4)
         Me.cbClose.Name = "cbClose"
         Me.cbClose.Size = New System.Drawing.Size(49, 42)
         Me.cbClose.TabIndex = 1
@@ -120,7 +122,7 @@ Partial Class FrmRegister
         Me.lblBar.AutoSize = True
         Me.lblBar.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBar.ForeColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.lblBar.Location = New System.Drawing.Point(35, 14)
+        Me.lblBar.Location = New System.Drawing.Point(35, 9)
         Me.lblBar.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblBar.Name = "lblBar"
         Me.lblBar.Size = New System.Drawing.Size(29, 15)
@@ -130,8 +132,8 @@ Partial Class FrmRegister
         'pnlDot
         '
         Me.pnlDot.BackColor = System.Drawing.Color.FromArgb(CType(CType(34, Byte), Integer), CType(CType(80, Byte), Integer), CType(CType(232, Byte), Integer))
-        Me.pnlDot.Location = New System.Drawing.Point(14, 16)
-        Me.pnlDot.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.pnlDot.Location = New System.Drawing.Point(13, 9)
+        Me.pnlDot.Margin = New System.Windows.Forms.Padding(4)
         Me.pnlDot.Name = "pnlDot"
         Me.pnlDot.Size = New System.Drawing.Size(14, 16)
         Me.pnlDot.TabIndex = 0
@@ -157,7 +159,7 @@ Partial Class FrmRegister
         Me.pnlRegister.Controls.Add(Me.txtRegPwd)
         Me.pnlRegister.Controls.Add(Me.Guna2TextBox2)
         Me.pnlRegister.Controls.Add(Me.lblPwd)
-        Me.pnlRegister.Controls.Add(Me.Label2)
+        Me.pnlRegister.Controls.Add(Me.lblEmail)
         Me.pnlRegister.Controls.Add(Me.lblRegMsg)
         Me.pnlRegister.Controls.Add(Me.lblRegTitle)
         Me.pnlRegister.Dock = System.Windows.Forms.DockStyle.Fill
@@ -165,6 +167,71 @@ Partial Class FrmRegister
         Me.pnlRegister.Name = "pnlRegister"
         Me.pnlRegister.Size = New System.Drawing.Size(580, 598)
         Me.pnlRegister.TabIndex = 1
+        '
+        'cbRole
+        '
+        Me.cbRole.BackColor = System.Drawing.Color.Transparent
+        Me.cbRole.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.cbRole.BorderRadius = 8
+        Me.cbRole.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.cbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbRole.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.cbRole.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cbRole.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cbRole.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.cbRole.ForeColor = System.Drawing.Color.White
+        Me.cbRole.ItemHeight = 30
+        Me.cbRole.Items.AddRange(New Object() {"QA Engineer", "Developer", "Project Manager"})
+        Me.cbRole.Location = New System.Drawing.Point(120, 310)
+        Me.cbRole.Name = "cbRole"
+        Me.cbRole.Size = New System.Drawing.Size(340, 36)
+        Me.cbRole.TabIndex = 2
+        '
+        'lblRole
+        '
+        Me.lblRole.AutoSize = True
+        Me.lblRole.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRole.ForeColor = System.Drawing.Color.White
+        Me.lblRole.Location = New System.Drawing.Point(120, 292)
+        Me.lblRole.Name = "lblRole"
+        Me.lblRole.Size = New System.Drawing.Size(30, 15)
+        Me.lblRole.TabIndex = 8
+        Me.lblRole.Text = "Role"
+        '
+        'Guna2TextBox3
+        '
+        Me.Guna2TextBox3.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.Guna2TextBox3.BorderRadius = 8
+        Me.Guna2TextBox3.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.Guna2TextBox3.DefaultText = ""
+        Me.Guna2TextBox3.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.Guna2TextBox3.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.Guna2TextBox3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.Guna2TextBox3.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.Guna2TextBox3.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.Guna2TextBox3.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Guna2TextBox3.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2TextBox3.ForeColor = System.Drawing.Color.White
+        Me.Guna2TextBox3.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Guna2TextBox3.Location = New System.Drawing.Point(120, 162)
+        Me.Guna2TextBox3.Name = "Guna2TextBox3"
+        Me.Guna2TextBox3.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.Guna2TextBox3.PlaceholderText = "Your name"
+        Me.Guna2TextBox3.SelectedText = ""
+        Me.Guna2TextBox3.Size = New System.Drawing.Size(340, 48)
+        Me.Guna2TextBox3.TabIndex = 0
+        Me.Guna2TextBox3.TextOffset = New System.Drawing.Point(6, 0)
+        '
+        'lblName
+        '
+        Me.lblName.AutoSize = True
+        Me.lblName.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblName.ForeColor = System.Drawing.Color.White
+        Me.lblName.Location = New System.Drawing.Point(120, 144)
+        Me.lblName.Name = "lblName"
+        Me.lblName.Size = New System.Drawing.Size(59, 15)
+        Me.lblName.TabIndex = 6
+        Me.lblName.Text = "Full name"
         '
         'lblLinkToLogin
         '
@@ -287,16 +354,16 @@ Partial Class FrmRegister
         Me.lblPwd.TabIndex = 4
         Me.lblPwd.Text = "Password"
         '
-        'Label2
+        'lblEmail
         '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.White
-        Me.Label2.Location = New System.Drawing.Point(120, 214)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(36, 15)
-        Me.Label2.TabIndex = 3
-        Me.Label2.Text = "Email"
+        Me.lblEmail.AutoSize = True
+        Me.lblEmail.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblEmail.ForeColor = System.Drawing.Color.White
+        Me.lblEmail.Location = New System.Drawing.Point(120, 214)
+        Me.lblEmail.Name = "lblEmail"
+        Me.lblEmail.Size = New System.Drawing.Size(36, 15)
+        Me.lblEmail.TabIndex = 3
+        Me.lblEmail.Text = "Email"
         '
         'lblRegMsg
         '
@@ -588,70 +655,11 @@ Partial Class FrmRegister
         Me.crclInner.Size = New System.Drawing.Size(116, 116)
         Me.crclInner.TabIndex = 2
         '
-        'lblName
+        'dcMoveReg
         '
-        Me.lblName.AutoSize = True
-        Me.lblName.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblName.ForeColor = System.Drawing.Color.White
-        Me.lblName.Location = New System.Drawing.Point(120, 144)
-        Me.lblName.Name = "lblName"
-        Me.lblName.Size = New System.Drawing.Size(59, 15)
-        Me.lblName.TabIndex = 6
-        Me.lblName.Text = "Full name"
-        '
-        'Guna2TextBox3
-        '
-        Me.Guna2TextBox3.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.Guna2TextBox3.BorderRadius = 8
-        Me.Guna2TextBox3.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.Guna2TextBox3.DefaultText = ""
-        Me.Guna2TextBox3.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.Guna2TextBox3.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.Guna2TextBox3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.Guna2TextBox3.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.Guna2TextBox3.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Guna2TextBox3.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2TextBox3.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2TextBox3.ForeColor = System.Drawing.Color.White
-        Me.Guna2TextBox3.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2TextBox3.Location = New System.Drawing.Point(120, 162)
-        Me.Guna2TextBox3.Name = "Guna2TextBox3"
-        Me.Guna2TextBox3.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.Guna2TextBox3.PlaceholderText = "Your name"
-        Me.Guna2TextBox3.SelectedText = ""
-        Me.Guna2TextBox3.Size = New System.Drawing.Size(340, 48)
-        Me.Guna2TextBox3.TabIndex = 0
-        Me.Guna2TextBox3.TextOffset = New System.Drawing.Point(6, 0)
-        '
-        'lblRole
-        '
-        Me.lblRole.AutoSize = True
-        Me.lblRole.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRole.ForeColor = System.Drawing.Color.White
-        Me.lblRole.Location = New System.Drawing.Point(120, 292)
-        Me.lblRole.Name = "lblRole"
-        Me.lblRole.Size = New System.Drawing.Size(30, 15)
-        Me.lblRole.TabIndex = 8
-        Me.lblRole.Text = "Role"
-        '
-        'cbRole
-        '
-        Me.cbRole.BackColor = System.Drawing.Color.Transparent
-        Me.cbRole.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.cbRole.BorderRadius = 8
-        Me.cbRole.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cbRole.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.cbRole.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cbRole.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cbRole.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.cbRole.ForeColor = System.Drawing.Color.White
-        Me.cbRole.ItemHeight = 30
-        Me.cbRole.Items.AddRange(New Object() {"QA Engineer", "Developer", "Project Manager"})
-        Me.cbRole.Location = New System.Drawing.Point(120, 310)
-        Me.cbRole.Name = "cbRole"
-        Me.cbRole.Size = New System.Drawing.Size(340, 36)
-        Me.cbRole.TabIndex = 2
+        Me.dcMoveReg.DockIndicatorTransparencyValue = 0.6R
+        Me.dcMoveReg.TargetControl = Me.pnlTitle
+        Me.dcMoveReg.TransparentWhileDrag = False
         '
         'FrmRegister
         '
@@ -663,7 +671,7 @@ Partial Class FrmRegister
         Me.Controls.Add(Me.pnlTitle)
         Me.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.MaximizeBox = False
         Me.Name = "FrmRegister"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -700,7 +708,7 @@ Partial Class FrmRegister
     Friend WithEvents txtRegPwd As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Guna2TextBox2 As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblPwd As Label
-    Friend WithEvents Label2 As Label
+    Friend WithEvents lblEmail As Label
     Friend WithEvents lblRegMsg As Label
     Friend WithEvents lblRegTitle As Label
     Friend WithEvents pnlLeft As Panel
@@ -730,4 +738,5 @@ Partial Class FrmRegister
     Friend WithEvents Guna2TextBox3 As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblName As Label
     Friend WithEvents cbRole As Guna.UI2.WinForms.Guna2ComboBox
+    Friend WithEvents dcMoveReg As Guna.UI2.WinForms.Guna2DragControl
 End Class

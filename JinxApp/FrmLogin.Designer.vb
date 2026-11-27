@@ -24,6 +24,17 @@ Partial Class FrmLogin
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Me.pnlRight = New System.Windows.Forms.Panel()
+        Me.pnlLogin = New System.Windows.Forms.Panel()
+        Me.lblLinkToRegister = New System.Windows.Forms.LinkLabel()
+        Me.btnSignIn = New Guna.UI2.WinForms.Guna2Button()
+        Me.lblLinkForgotPwd = New System.Windows.Forms.LinkLabel()
+        Me.checkRemember = New Guna.UI2.WinForms.Guna2CheckBox()
+        Me.txtPwd = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.txtEmail = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.lblPwd = New System.Windows.Forms.Label()
+        Me.lblEmail = New System.Windows.Forms.Label()
+        Me.lblLoginMsg = New System.Windows.Forms.Label()
+        Me.lblwlcm = New System.Windows.Forms.Label()
         Me.pnlLeft = New System.Windows.Forms.Panel()
         Me.pnlCard3 = New Guna.UI2.WinForms.Guna2Panel()
         Me.lblStat3 = New System.Windows.Forms.Label()
@@ -52,7 +63,7 @@ Partial Class FrmLogin
         Me.cbClose = New Guna.UI2.WinForms.Guna2ControlBox()
         Me.lblBar = New System.Windows.Forms.Label()
         Me.pnlDot = New System.Windows.Forms.Panel()
-        Me.dcMovement = New Guna.UI2.WinForms.Guna2DragControl(Me.components)
+        Me.dcMoveLogin = New Guna.UI2.WinForms.Guna2DragControl(Me.components)
         Me.lblHereIAm = New System.Windows.Forms.Label()
         Me.lblSignMsg = New System.Windows.Forms.Label()
         Me.lblKeya = New System.Windows.Forms.Label()
@@ -62,18 +73,8 @@ Partial Class FrmLogin
         Me.chkRemember = New Guna.UI2.WinForms.Guna2CheckBox()
         Me.lblLinkForgot = New System.Windows.Forms.LinkLabel()
         Me.btnSignInTwice = New Guna.UI2.WinForms.Guna2Button()
-        Me.pnlLogin = New System.Windows.Forms.Panel()
-        Me.lblLinkToRegister = New System.Windows.Forms.LinkLabel()
-        Me.btnSignIn = New Guna.UI2.WinForms.Guna2Button()
-        Me.lblLinkForgotPwd = New System.Windows.Forms.LinkLabel()
-        Me.checkRemember = New Guna.UI2.WinForms.Guna2CheckBox()
-        Me.txtPwd = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.txtEmail = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.lblPwd = New System.Windows.Forms.Label()
-        Me.lblEmail = New System.Windows.Forms.Label()
-        Me.lblLoginMsg = New System.Windows.Forms.Label()
-        Me.lblwlcm = New System.Windows.Forms.Label()
         Me.pnlRight.SuspendLayout()
+        Me.pnlLogin.SuspendLayout()
         Me.pnlLeft.SuspendLayout()
         Me.pnlCard3.SuspendLayout()
         Me.pnlCard2.SuspendLayout()
@@ -81,7 +82,6 @@ Partial Class FrmLogin
         Me.pnlLogo.SuspendLayout()
         Me.crclOuter.SuspendLayout()
         Me.pnlTitle.SuspendLayout()
-        Me.pnlLogin.SuspendLayout()
         Me.SuspendLayout()
         '
         'pnlRight
@@ -91,6 +91,194 @@ Partial Class FrmLogin
         Me.pnlRight.Name = "pnlRight"
         Me.pnlRight.Size = New System.Drawing.Size(580, 598)
         Me.pnlRight.TabIndex = 0
+        '
+        'pnlLogin
+        '
+        Me.pnlLogin.BackColor = System.Drawing.Color.Transparent
+        Me.pnlLogin.Controls.Add(Me.lblLinkToRegister)
+        Me.pnlLogin.Controls.Add(Me.btnSignIn)
+        Me.pnlLogin.Controls.Add(Me.lblLinkForgotPwd)
+        Me.pnlLogin.Controls.Add(Me.checkRemember)
+        Me.pnlLogin.Controls.Add(Me.txtPwd)
+        Me.pnlLogin.Controls.Add(Me.txtEmail)
+        Me.pnlLogin.Controls.Add(Me.lblPwd)
+        Me.pnlLogin.Controls.Add(Me.lblEmail)
+        Me.pnlLogin.Controls.Add(Me.lblLoginMsg)
+        Me.pnlLogin.Controls.Add(Me.lblwlcm)
+        Me.pnlLogin.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlLogin.Location = New System.Drawing.Point(0, 0)
+        Me.pnlLogin.Name = "pnlLogin"
+        Me.pnlLogin.Size = New System.Drawing.Size(580, 598)
+        Me.pnlLogin.TabIndex = 1
+        '
+        'lblLinkToRegister
+        '
+        Me.lblLinkToRegister.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblLinkToRegister.ForeColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.lblLinkToRegister.LinkArea = New System.Windows.Forms.LinkArea(13, 17)
+        Me.lblLinkToRegister.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline
+        Me.lblLinkToRegister.LinkColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.lblLinkToRegister.Location = New System.Drawing.Point(120, 461)
+        Me.lblLinkToRegister.Name = "lblLinkToRegister"
+        Me.lblLinkToRegister.Size = New System.Drawing.Size(340, 20)
+        Me.lblLinkToRegister.TabIndex = 5
+        Me.lblLinkToRegister.TabStop = True
+        Me.lblLinkToRegister.Text = "New to Jinx? Create an account"
+        Me.lblLinkToRegister.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.lblLinkToRegister.UseCompatibleTextRendering = True
+        '
+        'btnSignIn
+        '
+        Me.btnSignIn.BorderRadius = 8
+        Me.btnSignIn.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSignIn.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnSignIn.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnSignIn.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnSignIn.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnSignIn.FillColor = System.Drawing.Color.FromArgb(CType(CType(34, Byte), Integer), CType(CType(80, Byte), Integer), CType(CType(232, Byte), Integer))
+        Me.btnSignIn.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSignIn.ForeColor = System.Drawing.Color.White
+        Me.btnSignIn.HoverState.FillColor = System.Drawing.Color.FromArgb(CType(CType(58, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(240, Byte), Integer))
+        Me.btnSignIn.Location = New System.Drawing.Point(120, 400)
+        Me.btnSignIn.Name = "btnSignIn"
+        Me.btnSignIn.Size = New System.Drawing.Size(340, 44)
+        Me.btnSignIn.TabIndex = 4
+        Me.btnSignIn.Text = "Sign in"
+        '
+        'lblLinkForgotPwd
+        '
+        Me.lblLinkForgotPwd.ActiveLinkColor = System.Drawing.Color.White
+        Me.lblLinkForgotPwd.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblLinkForgotPwd.AutoSize = True
+        Me.lblLinkForgotPwd.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblLinkForgotPwd.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline
+        Me.lblLinkForgotPwd.LinkColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.lblLinkForgotPwd.Location = New System.Drawing.Point(361, 366)
+        Me.lblLinkForgotPwd.Name = "lblLinkForgotPwd"
+        Me.lblLinkForgotPwd.Size = New System.Drawing.Size(100, 15)
+        Me.lblLinkForgotPwd.TabIndex = 3
+        Me.lblLinkForgotPwd.TabStop = True
+        Me.lblLinkForgotPwd.Text = "Forgot Password?"
+        '
+        'checkRemember
+        '
+        Me.checkRemember.AutoSize = True
+        Me.checkRemember.Checked = True
+        Me.checkRemember.CheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.checkRemember.CheckedState.BorderRadius = 0
+        Me.checkRemember.CheckedState.BorderThickness = 0
+        Me.checkRemember.CheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.checkRemember.CheckMarkColor = System.Drawing.Color.FromArgb(CType(CType(10, Byte), Integer), CType(CType(15, Byte), Integer), CType(CType(36, Byte), Integer))
+        Me.checkRemember.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.checkRemember.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.checkRemember.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.checkRemember.ForeColor = System.Drawing.Color.White
+        Me.checkRemember.Location = New System.Drawing.Point(120, 366)
+        Me.checkRemember.Name = "checkRemember"
+        Me.checkRemember.Size = New System.Drawing.Size(123, 19)
+        Me.checkRemember.TabIndex = 2
+        Me.checkRemember.Text = "Keep me signed in"
+        Me.checkRemember.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.checkRemember.UncheckedState.BorderRadius = 0
+        Me.checkRemember.UncheckedState.BorderThickness = 0
+        Me.checkRemember.UncheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
+        '
+        'txtPwd
+        '
+        Me.txtPwd.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.txtPwd.BorderRadius = 8
+        Me.txtPwd.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtPwd.DefaultText = ""
+        Me.txtPwd.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtPwd.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtPwd.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtPwd.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtPwd.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.txtPwd.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtPwd.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.txtPwd.ForeColor = System.Drawing.Color.White
+        Me.txtPwd.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtPwd.IconRight = Global.JinxApp.My.Resources.Resources.eye
+        Me.txtPwd.IconRightCursor = System.Windows.Forms.Cursors.Hand
+        Me.txtPwd.IconRightOffset = New System.Drawing.Point(8, 0)
+        Me.txtPwd.IconRightSize = New System.Drawing.Size(18, 18)
+        Me.txtPwd.Location = New System.Drawing.Point(120, 307)
+        Me.txtPwd.Name = "txtPwd"
+        Me.txtPwd.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.txtPwd.PlaceholderText = "Enter your password"
+        Me.txtPwd.SelectedText = ""
+        Me.txtPwd.Size = New System.Drawing.Size(340, 48)
+        Me.txtPwd.TabIndex = 1
+        Me.txtPwd.TextOffset = New System.Drawing.Point(6, 0)
+        Me.txtPwd.UseSystemPasswordChar = True
+        '
+        'txtEmail
+        '
+        Me.txtEmail.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.txtEmail.BorderRadius = 8
+        Me.txtEmail.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtEmail.DefaultText = ""
+        Me.txtEmail.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtEmail.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtEmail.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtEmail.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtEmail.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.txtEmail.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtEmail.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEmail.ForeColor = System.Drawing.Color.White
+        Me.txtEmail.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtEmail.Location = New System.Drawing.Point(120, 232)
+        Me.txtEmail.Name = "txtEmail"
+        Me.txtEmail.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.txtEmail.PlaceholderText = "John23@company.com"
+        Me.txtEmail.SelectedText = ""
+        Me.txtEmail.Size = New System.Drawing.Size(340, 48)
+        Me.txtEmail.TabIndex = 0
+        Me.txtEmail.TextOffset = New System.Drawing.Point(6, 0)
+        '
+        'lblPwd
+        '
+        Me.lblPwd.AutoSize = True
+        Me.lblPwd.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPwd.ForeColor = System.Drawing.Color.White
+        Me.lblPwd.Location = New System.Drawing.Point(120, 289)
+        Me.lblPwd.Name = "lblPwd"
+        Me.lblPwd.Size = New System.Drawing.Size(57, 15)
+        Me.lblPwd.TabIndex = 4
+        Me.lblPwd.Text = "Password"
+        '
+        'lblEmail
+        '
+        Me.lblEmail.AutoSize = True
+        Me.lblEmail.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblEmail.ForeColor = System.Drawing.Color.White
+        Me.lblEmail.Location = New System.Drawing.Point(120, 214)
+        Me.lblEmail.Name = "lblEmail"
+        Me.lblEmail.Size = New System.Drawing.Size(36, 15)
+        Me.lblEmail.TabIndex = 3
+        Me.lblEmail.Text = "Email"
+        '
+        'lblLoginMsg
+        '
+        Me.lblLoginMsg.AutoSize = True
+        Me.lblLoginMsg.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblLoginMsg.ForeColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.lblLoginMsg.Location = New System.Drawing.Point(120, 168)
+        Me.lblLoginMsg.Name = "lblLoginMsg"
+        Me.lblLoginMsg.Size = New System.Drawing.Size(217, 17)
+        Me.lblLoginMsg.TabIndex = 2
+        Me.lblLoginMsg.Text = "Sign Back in to your Jinx WorkSpace"
+        '
+        'lblwlcm
+        '
+        Me.lblwlcm.AutoSize = True
+        Me.lblwlcm.Font = New System.Drawing.Font("Segoe UI", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblwlcm.ForeColor = System.Drawing.Color.White
+        Me.lblwlcm.Location = New System.Drawing.Point(120, 128)
+        Me.lblwlcm.Name = "lblwlcm"
+        Me.lblwlcm.Size = New System.Drawing.Size(217, 40)
+        Me.lblwlcm.TabIndex = 1
+        Me.lblwlcm.Text = "Welcome Back"
         '
         'pnlLeft
         '
@@ -301,9 +489,9 @@ Partial Class FrmLogin
         Me.lblMotto.ForeColor = System.Drawing.Color.White
         Me.lblMotto.Location = New System.Drawing.Point(38, 136)
         Me.lblMotto.Name = "lblMotto"
-        Me.lblMotto.Size = New System.Drawing.Size(360, 104)
+        Me.lblMotto.Size = New System.Drawing.Size(360, 48)
         Me.lblMotto.TabIndex = 3
-        Me.lblMotto.Text = "Track Bugs." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Ship Faster." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & " "
+        Me.lblMotto.Text = "Track bugs."
         '
         'lblBrand
         '
@@ -415,11 +603,11 @@ Partial Class FrmLogin
         Me.pnlDot.Size = New System.Drawing.Size(12, 12)
         Me.pnlDot.TabIndex = 0
         '
-        'dcMovement
+        'dcMoveLogin
         '
-        Me.dcMovement.DockIndicatorTransparencyValue = 0.6R
-        Me.dcMovement.TargetControl = Me.pnlTitle
-        Me.dcMovement.TransparentWhileDrag = False
+        Me.dcMoveLogin.DockIndicatorTransparencyValue = 0.6R
+        Me.dcMoveLogin.TargetControl = Me.pnlTitle
+        Me.dcMoveLogin.TransparentWhileDrag = False
         '
         'lblHereIAm
         '
@@ -570,194 +758,6 @@ Partial Class FrmLogin
         Me.btnSignInTwice.Size = New System.Drawing.Size(340, 44)
         Me.btnSignInTwice.TabIndex = 4
         '
-        'pnlLogin
-        '
-        Me.pnlLogin.BackColor = System.Drawing.Color.Transparent
-        Me.pnlLogin.Controls.Add(Me.lblLinkToRegister)
-        Me.pnlLogin.Controls.Add(Me.btnSignIn)
-        Me.pnlLogin.Controls.Add(Me.lblLinkForgotPwd)
-        Me.pnlLogin.Controls.Add(Me.checkRemember)
-        Me.pnlLogin.Controls.Add(Me.txtPwd)
-        Me.pnlLogin.Controls.Add(Me.txtEmail)
-        Me.pnlLogin.Controls.Add(Me.lblPwd)
-        Me.pnlLogin.Controls.Add(Me.lblEmail)
-        Me.pnlLogin.Controls.Add(Me.lblLoginMsg)
-        Me.pnlLogin.Controls.Add(Me.lblwlcm)
-        Me.pnlLogin.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlLogin.Location = New System.Drawing.Point(0, 0)
-        Me.pnlLogin.Name = "pnlLogin"
-        Me.pnlLogin.Size = New System.Drawing.Size(580, 598)
-        Me.pnlLogin.TabIndex = 1
-        '
-        'lblLinkToRegister
-        '
-        Me.lblLinkToRegister.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblLinkToRegister.ForeColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.lblLinkToRegister.LinkArea = New System.Windows.Forms.LinkArea(13, 17)
-        Me.lblLinkToRegister.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline
-        Me.lblLinkToRegister.LinkColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.lblLinkToRegister.Location = New System.Drawing.Point(120, 461)
-        Me.lblLinkToRegister.Name = "lblLinkToRegister"
-        Me.lblLinkToRegister.Size = New System.Drawing.Size(340, 20)
-        Me.lblLinkToRegister.TabIndex = 5
-        Me.lblLinkToRegister.TabStop = True
-        Me.lblLinkToRegister.Text = "New to Jinx? Create an account"
-        Me.lblLinkToRegister.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.lblLinkToRegister.UseCompatibleTextRendering = True
-        '
-        'btnSignIn
-        '
-        Me.btnSignIn.BorderRadius = 8
-        Me.btnSignIn.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnSignIn.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnSignIn.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnSignIn.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSignIn.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnSignIn.FillColor = System.Drawing.Color.FromArgb(CType(CType(34, Byte), Integer), CType(CType(80, Byte), Integer), CType(CType(232, Byte), Integer))
-        Me.btnSignIn.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSignIn.ForeColor = System.Drawing.Color.White
-        Me.btnSignIn.HoverState.FillColor = System.Drawing.Color.FromArgb(CType(CType(58, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(240, Byte), Integer))
-        Me.btnSignIn.Location = New System.Drawing.Point(120, 400)
-        Me.btnSignIn.Name = "btnSignIn"
-        Me.btnSignIn.Size = New System.Drawing.Size(340, 44)
-        Me.btnSignIn.TabIndex = 4
-        Me.btnSignIn.Text = "Sign in"
-        '
-        'lblLinkForgotPwd
-        '
-        Me.lblLinkForgotPwd.ActiveLinkColor = System.Drawing.Color.White
-        Me.lblLinkForgotPwd.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblLinkForgotPwd.AutoSize = True
-        Me.lblLinkForgotPwd.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblLinkForgotPwd.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline
-        Me.lblLinkForgotPwd.LinkColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.lblLinkForgotPwd.Location = New System.Drawing.Point(361, 366)
-        Me.lblLinkForgotPwd.Name = "lblLinkForgotPwd"
-        Me.lblLinkForgotPwd.Size = New System.Drawing.Size(100, 15)
-        Me.lblLinkForgotPwd.TabIndex = 3
-        Me.lblLinkForgotPwd.TabStop = True
-        Me.lblLinkForgotPwd.Text = "Forgot Password?"
-        '
-        'checkRemember
-        '
-        Me.checkRemember.AutoSize = True
-        Me.checkRemember.Checked = True
-        Me.checkRemember.CheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.checkRemember.CheckedState.BorderRadius = 0
-        Me.checkRemember.CheckedState.BorderThickness = 0
-        Me.checkRemember.CheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.checkRemember.CheckMarkColor = System.Drawing.Color.FromArgb(CType(CType(10, Byte), Integer), CType(CType(15, Byte), Integer), CType(CType(36, Byte), Integer))
-        Me.checkRemember.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.checkRemember.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.checkRemember.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.checkRemember.ForeColor = System.Drawing.Color.White
-        Me.checkRemember.Location = New System.Drawing.Point(120, 366)
-        Me.checkRemember.Name = "checkRemember"
-        Me.checkRemember.Size = New System.Drawing.Size(123, 19)
-        Me.checkRemember.TabIndex = 2
-        Me.checkRemember.Text = "Keep me signed in"
-        Me.checkRemember.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.checkRemember.UncheckedState.BorderRadius = 0
-        Me.checkRemember.UncheckedState.BorderThickness = 0
-        Me.checkRemember.UncheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
-        '
-        'txtPwd
-        '
-        Me.txtPwd.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.txtPwd.BorderRadius = 8
-        Me.txtPwd.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtPwd.DefaultText = ""
-        Me.txtPwd.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtPwd.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtPwd.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtPwd.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtPwd.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.txtPwd.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtPwd.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.txtPwd.ForeColor = System.Drawing.Color.White
-        Me.txtPwd.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtPwd.IconRight = Global.JinxApp.My.Resources.Resources.eye
-        Me.txtPwd.IconRightCursor = System.Windows.Forms.Cursors.Hand
-        Me.txtPwd.IconRightOffset = New System.Drawing.Point(8, 0)
-        Me.txtPwd.IconRightSize = New System.Drawing.Size(18, 18)
-        Me.txtPwd.Location = New System.Drawing.Point(120, 307)
-        Me.txtPwd.Name = "txtPwd"
-        Me.txtPwd.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.txtPwd.PlaceholderText = "Enter your password"
-        Me.txtPwd.SelectedText = ""
-        Me.txtPwd.Size = New System.Drawing.Size(340, 48)
-        Me.txtPwd.TabIndex = 1
-        Me.txtPwd.TextOffset = New System.Drawing.Point(6, 0)
-        Me.txtPwd.UseSystemPasswordChar = True
-        '
-        'txtEmail
-        '
-        Me.txtEmail.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.txtEmail.BorderRadius = 8
-        Me.txtEmail.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtEmail.DefaultText = ""
-        Me.txtEmail.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtEmail.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtEmail.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtEmail.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtEmail.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.txtEmail.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtEmail.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtEmail.ForeColor = System.Drawing.Color.White
-        Me.txtEmail.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtEmail.Location = New System.Drawing.Point(120, 232)
-        Me.txtEmail.Name = "txtEmail"
-        Me.txtEmail.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.txtEmail.PlaceholderText = "John23@company.com"
-        Me.txtEmail.SelectedText = ""
-        Me.txtEmail.Size = New System.Drawing.Size(340, 48)
-        Me.txtEmail.TabIndex = 0
-        Me.txtEmail.TextOffset = New System.Drawing.Point(6, 0)
-        '
-        'lblPwd
-        '
-        Me.lblPwd.AutoSize = True
-        Me.lblPwd.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPwd.ForeColor = System.Drawing.Color.White
-        Me.lblPwd.Location = New System.Drawing.Point(120, 289)
-        Me.lblPwd.Name = "lblPwd"
-        Me.lblPwd.Size = New System.Drawing.Size(57, 15)
-        Me.lblPwd.TabIndex = 4
-        Me.lblPwd.Text = "Password"
-        '
-        'lblEmail
-        '
-        Me.lblEmail.AutoSize = True
-        Me.lblEmail.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblEmail.ForeColor = System.Drawing.Color.White
-        Me.lblEmail.Location = New System.Drawing.Point(120, 214)
-        Me.lblEmail.Name = "lblEmail"
-        Me.lblEmail.Size = New System.Drawing.Size(36, 15)
-        Me.lblEmail.TabIndex = 3
-        Me.lblEmail.Text = "Email"
-        '
-        'lblLoginMsg
-        '
-        Me.lblLoginMsg.AutoSize = True
-        Me.lblLoginMsg.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblLoginMsg.ForeColor = System.Drawing.Color.FromArgb(CType(CType(167, Byte), Integer), CType(CType(176, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.lblLoginMsg.Location = New System.Drawing.Point(120, 168)
-        Me.lblLoginMsg.Name = "lblLoginMsg"
-        Me.lblLoginMsg.Size = New System.Drawing.Size(217, 17)
-        Me.lblLoginMsg.TabIndex = 2
-        Me.lblLoginMsg.Text = "Sign Back in to your Jinx WorkSpace"
-        '
-        'lblwlcm
-        '
-        Me.lblwlcm.AutoSize = True
-        Me.lblwlcm.Font = New System.Drawing.Font("Segoe UI", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblwlcm.ForeColor = System.Drawing.Color.White
-        Me.lblwlcm.Location = New System.Drawing.Point(120, 128)
-        Me.lblwlcm.Name = "lblwlcm"
-        Me.lblwlcm.Size = New System.Drawing.Size(217, 40)
-        Me.lblwlcm.TabIndex = 1
-        Me.lblwlcm.Text = "Welcome Back"
-        '
         'FrmLogin
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -774,6 +774,8 @@ Partial Class FrmLogin
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Jinx - Login"
         Me.pnlRight.ResumeLayout(False)
+        Me.pnlLogin.ResumeLayout(False)
+        Me.pnlLogin.PerformLayout()
         Me.pnlLeft.ResumeLayout(False)
         Me.pnlLeft.PerformLayout()
         Me.pnlCard3.ResumeLayout(False)
@@ -786,8 +788,6 @@ Partial Class FrmLogin
         Me.crclOuter.ResumeLayout(False)
         Me.pnlTitle.ResumeLayout(False)
         Me.pnlTitle.PerformLayout()
-        Me.pnlLogin.ResumeLayout(False)
-        Me.pnlLogin.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
@@ -801,7 +801,7 @@ Partial Class FrmLogin
     Friend WithEvents cbMin As Guna.UI2.WinForms.Guna2ControlBox
     Friend WithEvents crclOuter As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents crclInner As Guna.UI2.WinForms.Guna2Panel
-    Friend WithEvents dcMovement As Guna.UI2.WinForms.Guna2DragControl
+    Friend WithEvents dcMoveLogin As Guna.UI2.WinForms.Guna2DragControl
     Friend WithEvents lblLogo As Label
     Friend WithEvents pnlLogo As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents lblBrand As Label
