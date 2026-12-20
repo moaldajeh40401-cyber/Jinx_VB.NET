@@ -32,13 +32,13 @@ Partial Class FrmRegister
         Me.pnlRegister = New System.Windows.Forms.Panel()
         Me.cbRole = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.lblRole = New System.Windows.Forms.Label()
-        Me.Guna2TextBox3 = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.txtRegName = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblName = New System.Windows.Forms.Label()
         Me.lblLinkToLogin = New System.Windows.Forms.LinkLabel()
         Me.btnCreateAcc = New Guna.UI2.WinForms.Guna2Button()
         Me.checkTerms = New Guna.UI2.WinForms.Guna2CheckBox()
         Me.txtRegPwd = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.Guna2TextBox2 = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.txtRegEmail = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblPwd = New System.Windows.Forms.Label()
         Me.lblEmail = New System.Windows.Forms.Label()
         Me.lblRegMsg = New System.Windows.Forms.Label()
@@ -151,13 +151,13 @@ Partial Class FrmRegister
         Me.pnlRegister.BackColor = System.Drawing.Color.Transparent
         Me.pnlRegister.Controls.Add(Me.cbRole)
         Me.pnlRegister.Controls.Add(Me.lblRole)
-        Me.pnlRegister.Controls.Add(Me.Guna2TextBox3)
+        Me.pnlRegister.Controls.Add(Me.txtRegName)
         Me.pnlRegister.Controls.Add(Me.lblName)
         Me.pnlRegister.Controls.Add(Me.lblLinkToLogin)
         Me.pnlRegister.Controls.Add(Me.btnCreateAcc)
         Me.pnlRegister.Controls.Add(Me.checkTerms)
         Me.pnlRegister.Controls.Add(Me.txtRegPwd)
-        Me.pnlRegister.Controls.Add(Me.Guna2TextBox2)
+        Me.pnlRegister.Controls.Add(Me.txtRegEmail)
         Me.pnlRegister.Controls.Add(Me.lblPwd)
         Me.pnlRegister.Controls.Add(Me.lblEmail)
         Me.pnlRegister.Controls.Add(Me.lblRegMsg)
@@ -198,29 +198,30 @@ Partial Class FrmRegister
         Me.lblRole.TabIndex = 8
         Me.lblRole.Text = "Role"
         '
-        'Guna2TextBox3
+        'txtRegName
         '
-        Me.Guna2TextBox3.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.Guna2TextBox3.BorderRadius = 8
-        Me.Guna2TextBox3.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.Guna2TextBox3.DefaultText = ""
-        Me.Guna2TextBox3.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.Guna2TextBox3.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.Guna2TextBox3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.Guna2TextBox3.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.Guna2TextBox3.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Guna2TextBox3.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2TextBox3.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2TextBox3.ForeColor = System.Drawing.Color.White
-        Me.Guna2TextBox3.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2TextBox3.Location = New System.Drawing.Point(120, 162)
-        Me.Guna2TextBox3.Name = "Guna2TextBox3"
-        Me.Guna2TextBox3.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.Guna2TextBox3.PlaceholderText = "Your name"
-        Me.Guna2TextBox3.SelectedText = ""
-        Me.Guna2TextBox3.Size = New System.Drawing.Size(340, 48)
-        Me.Guna2TextBox3.TabIndex = 0
-        Me.Guna2TextBox3.TextOffset = New System.Drawing.Point(6, 0)
+        Me.txtRegName.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.txtRegName.BorderRadius = 8
+        Me.txtRegName.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtRegName.DefaultText = ""
+        Me.txtRegName.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtRegName.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtRegName.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRegName.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRegName.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.txtRegName.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRegName.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRegName.ForeColor = System.Drawing.Color.White
+        Me.txtRegName.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRegName.Location = New System.Drawing.Point(120, 162)
+        Me.txtRegName.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
+        Me.txtRegName.Name = "txtRegName"
+        Me.txtRegName.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.txtRegName.PlaceholderText = "Your name"
+        Me.txtRegName.SelectedText = ""
+        Me.txtRegName.Size = New System.Drawing.Size(340, 48)
+        Me.txtRegName.TabIndex = 0
+        Me.txtRegName.TextOffset = New System.Drawing.Point(6, 0)
         '
         'lblName
         '
@@ -270,13 +271,11 @@ Partial Class FrmRegister
         'checkTerms
         '
         Me.checkTerms.AutoSize = True
-        Me.checkTerms.Checked = True
         Me.checkTerms.CheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.checkTerms.CheckedState.BorderRadius = 0
         Me.checkTerms.CheckedState.BorderThickness = 0
         Me.checkTerms.CheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.checkTerms.CheckMarkColor = System.Drawing.Color.FromArgb(CType(CType(10, Byte), Integer), CType(CType(15, Byte), Integer), CType(CType(36, Byte), Integer))
-        Me.checkTerms.CheckState = System.Windows.Forms.CheckState.Checked
         Me.checkTerms.Cursor = System.Windows.Forms.Cursors.Hand
         Me.checkTerms.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.checkTerms.ForeColor = System.Drawing.Color.White
@@ -310,6 +309,7 @@ Partial Class FrmRegister
         Me.txtRegPwd.IconRightOffset = New System.Drawing.Point(8, 0)
         Me.txtRegPwd.IconRightSize = New System.Drawing.Size(18, 18)
         Me.txtRegPwd.Location = New System.Drawing.Point(120, 384)
+        Me.txtRegPwd.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtRegPwd.Name = "txtRegPwd"
         Me.txtRegPwd.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
         Me.txtRegPwd.PlaceholderText = "At least 8 characters"
@@ -319,29 +319,30 @@ Partial Class FrmRegister
         Me.txtRegPwd.TextOffset = New System.Drawing.Point(6, 0)
         Me.txtRegPwd.UseSystemPasswordChar = True
         '
-        'Guna2TextBox2
+        'txtRegEmail
         '
-        Me.Guna2TextBox2.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.Guna2TextBox2.BorderRadius = 8
-        Me.Guna2TextBox2.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.Guna2TextBox2.DefaultText = ""
-        Me.Guna2TextBox2.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.Guna2TextBox2.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.Guna2TextBox2.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.Guna2TextBox2.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.Guna2TextBox2.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Guna2TextBox2.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2TextBox2.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2TextBox2.ForeColor = System.Drawing.Color.White
-        Me.Guna2TextBox2.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2TextBox2.Location = New System.Drawing.Point(120, 232)
-        Me.Guna2TextBox2.Name = "Guna2TextBox2"
-        Me.Guna2TextBox2.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.Guna2TextBox2.PlaceholderText = "John23@company.com"
-        Me.Guna2TextBox2.SelectedText = ""
-        Me.Guna2TextBox2.Size = New System.Drawing.Size(340, 48)
-        Me.Guna2TextBox2.TabIndex = 1
-        Me.Guna2TextBox2.TextOffset = New System.Drawing.Point(6, 0)
+        Me.txtRegEmail.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.txtRegEmail.BorderRadius = 8
+        Me.txtRegEmail.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtRegEmail.DefaultText = ""
+        Me.txtRegEmail.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtRegEmail.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtRegEmail.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRegEmail.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRegEmail.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.txtRegEmail.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRegEmail.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRegEmail.ForeColor = System.Drawing.Color.White
+        Me.txtRegEmail.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRegEmail.Location = New System.Drawing.Point(120, 232)
+        Me.txtRegEmail.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
+        Me.txtRegEmail.Name = "txtRegEmail"
+        Me.txtRegEmail.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.txtRegEmail.PlaceholderText = "John23@company.com"
+        Me.txtRegEmail.SelectedText = ""
+        Me.txtRegEmail.Size = New System.Drawing.Size(340, 48)
+        Me.txtRegEmail.TabIndex = 1
+        Me.txtRegEmail.TextOffset = New System.Drawing.Point(6, 0)
         '
         'lblPwd
         '
@@ -706,7 +707,7 @@ Partial Class FrmRegister
     Friend WithEvents btnCreateAcc As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents checkTerms As Guna.UI2.WinForms.Guna2CheckBox
     Friend WithEvents txtRegPwd As Guna.UI2.WinForms.Guna2TextBox
-    Friend WithEvents Guna2TextBox2 As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents txtRegEmail As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblPwd As Label
     Friend WithEvents lblEmail As Label
     Friend WithEvents lblRegMsg As Label
@@ -735,7 +736,7 @@ Partial Class FrmRegister
     Friend WithEvents crclOuter As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents crclInner As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents lblRole As Label
-    Friend WithEvents Guna2TextBox3 As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents txtRegName As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblName As Label
     Friend WithEvents cbRole As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents dcMoveReg As Guna.UI2.WinForms.Guna2DragControl
