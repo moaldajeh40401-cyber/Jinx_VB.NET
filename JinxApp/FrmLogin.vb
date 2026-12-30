@@ -1,6 +1,9 @@
 ﻿Imports System.Data.SqlClient
 Public Class FrmLogin
-    Private connString As String = "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=JinxDB;Integrated Security=True"
+    'connection string for malik =" Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=JinxDB;Integrated Security=True"'
+    'connection string for dajeh = "Data Source=localhost;Initial Catalog=jinxDB;Integrated Security=True;TrustServerCertificate=True;"'
+    Private connString As String =
+    "Data Source=localhost;Initial Catalog=jinxDB;Integrated Security=True;TrustServerCertificate=True;"
     Private Sub lblLinkToRegister_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblLinkToRegister.LinkClicked
         FrmRegister.Show()
         Me.Hide()
@@ -47,7 +50,8 @@ Public Class FrmLogin
                         txtPwd.Clear()
                         txtPwd.Focus()
                     Else
-                        MessageBox.Show("Welcome back, " & result.ToString() & "!", "Jinx")
+                        Me.Hide()
+                        FrmWelcome.Show()
                     End If
                 End Using
             End Using

@@ -8,7 +8,10 @@
 
 
     Private Sub btnStart_Click(sender As Object, e As EventArgs) Handles btnStart.Click
-        MessageBox.Show("Your Scrum board is coming next!", "Jinx")
+        Me.Hide()
+        FrmBacklog.Show()
+
+
     End Sub
 
 

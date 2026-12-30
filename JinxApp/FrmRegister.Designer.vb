@@ -30,6 +30,10 @@ Partial Class FrmRegister
         Me.pnlDot = New System.Windows.Forms.Panel()
         Me.pnlRight = New System.Windows.Forms.Panel()
         Me.pnlRegister = New System.Windows.Forms.Panel()
+        Me.linkLblPrivacy = New System.Windows.Forms.LinkLabel()
+        Me.lblAnd = New System.Windows.Forms.Label()
+        Me.linkLblTerms = New System.Windows.Forms.LinkLabel()
+        Me.lblAgree = New System.Windows.Forms.Label()
         Me.cbRole = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.lblRole = New System.Windows.Forms.Label()
         Me.txtRegName = New Guna.UI2.WinForms.Guna2TextBox()
@@ -37,7 +41,6 @@ Partial Class FrmRegister
         Me.lblLinkToLogin = New System.Windows.Forms.LinkLabel()
         Me.btnCreateAcc = New Guna.UI2.WinForms.Guna2Button()
         Me.checkTerms = New Guna.UI2.WinForms.Guna2CheckBox()
-        Me.txtRegPwd = New Guna.UI2.WinForms.Guna2TextBox()
         Me.txtRegEmail = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblPwd = New System.Windows.Forms.Label()
         Me.lblEmail = New System.Windows.Forms.Label()
@@ -67,6 +70,7 @@ Partial Class FrmRegister
         Me.crclOuter = New Guna.UI2.WinForms.Guna2Panel()
         Me.crclInner = New Guna.UI2.WinForms.Guna2Panel()
         Me.dcMoveReg = New Guna.UI2.WinForms.Guna2DragControl(Me.components)
+        Me.txtRegPwd = New Guna.UI2.WinForms.Guna2TextBox()
         Me.pnlTitle.SuspendLayout()
         Me.pnlRight.SuspendLayout()
         Me.pnlRegister.SuspendLayout()
@@ -149,6 +153,10 @@ Partial Class FrmRegister
         'pnlRegister
         '
         Me.pnlRegister.BackColor = System.Drawing.Color.Transparent
+        Me.pnlRegister.Controls.Add(Me.linkLblPrivacy)
+        Me.pnlRegister.Controls.Add(Me.lblAnd)
+        Me.pnlRegister.Controls.Add(Me.linkLblTerms)
+        Me.pnlRegister.Controls.Add(Me.lblAgree)
         Me.pnlRegister.Controls.Add(Me.cbRole)
         Me.pnlRegister.Controls.Add(Me.lblRole)
         Me.pnlRegister.Controls.Add(Me.txtRegName)
@@ -167,6 +175,47 @@ Partial Class FrmRegister
         Me.pnlRegister.Name = "pnlRegister"
         Me.pnlRegister.Size = New System.Drawing.Size(580, 598)
         Me.pnlRegister.TabIndex = 1
+        '
+        'linkLblPrivacy
+        '
+        Me.linkLblPrivacy.AutoSize = True
+        Me.linkLblPrivacy.Location = New System.Drawing.Point(291, 439)
+        Me.linkLblPrivacy.Name = "linkLblPrivacy"
+        Me.linkLblPrivacy.Size = New System.Drawing.Size(111, 17)
+        Me.linkLblPrivacy.TabIndex = 12
+        Me.linkLblPrivacy.TabStop = True
+        Me.linkLblPrivacy.Text = "Privacy and Policy"
+        '
+        'lblAnd
+        '
+        Me.lblAnd.AutoSize = True
+        Me.lblAnd.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.lblAnd.Location = New System.Drawing.Point(263, 439)
+        Me.lblAnd.Name = "lblAnd"
+        Me.lblAnd.Size = New System.Drawing.Size(31, 17)
+        Me.lblAnd.TabIndex = 11
+        Me.lblAnd.Text = "And"
+        '
+        'linkLblTerms
+        '
+        Me.linkLblTerms.AutoSize = True
+        Me.linkLblTerms.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.linkLblTerms.Location = New System.Drawing.Point(226, 439)
+        Me.linkLblTerms.Name = "linkLblTerms"
+        Me.linkLblTerms.Size = New System.Drawing.Size(43, 17)
+        Me.linkLblTerms.TabIndex = 10
+        Me.linkLblTerms.TabStop = True
+        Me.linkLblTerms.Text = "Terms"
+        '
+        'lblAgree
+        '
+        Me.lblAgree.AutoSize = True
+        Me.lblAgree.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.lblAgree.Location = New System.Drawing.Point(141, 439)
+        Me.lblAgree.Name = "lblAgree"
+        Me.lblAgree.Size = New System.Drawing.Size(91, 17)
+        Me.lblAgree.TabIndex = 9
+        Me.lblAgree.Text = "i agree to the "
         '
         'cbRole
         '
@@ -281,43 +330,12 @@ Partial Class FrmRegister
         Me.checkTerms.ForeColor = System.Drawing.Color.White
         Me.checkTerms.Location = New System.Drawing.Point(120, 442)
         Me.checkTerms.Name = "checkTerms"
-        Me.checkTerms.Size = New System.Drawing.Size(229, 19)
+        Me.checkTerms.Size = New System.Drawing.Size(15, 14)
         Me.checkTerms.TabIndex = 4
-        Me.checkTerms.Text = "I agree to the Terms and Privacy Policy"
         Me.checkTerms.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
         Me.checkTerms.UncheckedState.BorderRadius = 0
         Me.checkTerms.UncheckedState.BorderThickness = 0
         Me.checkTerms.UncheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
-        '
-        'txtRegPwd
-        '
-        Me.txtRegPwd.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
-        Me.txtRegPwd.BorderRadius = 8
-        Me.txtRegPwd.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtRegPwd.DefaultText = ""
-        Me.txtRegPwd.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtRegPwd.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtRegPwd.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtRegPwd.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtRegPwd.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.txtRegPwd.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtRegPwd.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.txtRegPwd.ForeColor = System.Drawing.Color.White
-        Me.txtRegPwd.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtRegPwd.IconRight = Global.JinxApp.My.Resources.Resources.eye
-        Me.txtRegPwd.IconRightCursor = System.Windows.Forms.Cursors.Hand
-        Me.txtRegPwd.IconRightOffset = New System.Drawing.Point(8, 0)
-        Me.txtRegPwd.IconRightSize = New System.Drawing.Size(18, 18)
-        Me.txtRegPwd.Location = New System.Drawing.Point(120, 384)
-        Me.txtRegPwd.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
-        Me.txtRegPwd.Name = "txtRegPwd"
-        Me.txtRegPwd.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
-        Me.txtRegPwd.PlaceholderText = "At least 8 characters"
-        Me.txtRegPwd.SelectedText = ""
-        Me.txtRegPwd.Size = New System.Drawing.Size(340, 48)
-        Me.txtRegPwd.TabIndex = 3
-        Me.txtRegPwd.TextOffset = New System.Drawing.Point(6, 0)
-        Me.txtRegPwd.UseSystemPasswordChar = True
         '
         'txtRegEmail
         '
@@ -662,6 +680,36 @@ Partial Class FrmRegister
         Me.dcMoveReg.TargetControl = Me.pnlTitle
         Me.dcMoveReg.TransparentWhileDrag = False
         '
+        'txtRegPwd
+        '
+        Me.txtRegPwd.BorderColor = System.Drawing.Color.FromArgb(CType(CType(38, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(85, Byte), Integer))
+        Me.txtRegPwd.BorderRadius = 8
+        Me.txtRegPwd.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtRegPwd.DefaultText = ""
+        Me.txtRegPwd.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtRegPwd.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtRegPwd.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRegPwd.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRegPwd.FillColor = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.txtRegPwd.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(92, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRegPwd.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.txtRegPwd.ForeColor = System.Drawing.Color.White
+        Me.txtRegPwd.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRegPwd.IconRight = Global.JinxApp.My.Resources.Resources.eye
+        Me.txtRegPwd.IconRightCursor = System.Windows.Forms.Cursors.Hand
+        Me.txtRegPwd.IconRightOffset = New System.Drawing.Point(8, 0)
+        Me.txtRegPwd.IconRightSize = New System.Drawing.Size(18, 18)
+        Me.txtRegPwd.Location = New System.Drawing.Point(120, 384)
+        Me.txtRegPwd.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
+        Me.txtRegPwd.Name = "txtRegPwd"
+        Me.txtRegPwd.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(133, Byte), Integer), CType(CType(144, Byte), Integer), CType(CType(184, Byte), Integer))
+        Me.txtRegPwd.PlaceholderText = "At least 8 characters"
+        Me.txtRegPwd.SelectedText = ""
+        Me.txtRegPwd.Size = New System.Drawing.Size(340, 48)
+        Me.txtRegPwd.TabIndex = 3
+        Me.txtRegPwd.TextOffset = New System.Drawing.Point(6, 0)
+        Me.txtRegPwd.UseSystemPasswordChar = True
+        '
         'FrmRegister
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
@@ -740,4 +788,8 @@ Partial Class FrmRegister
     Friend WithEvents lblName As Label
     Friend WithEvents cbRole As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents dcMoveReg As Guna.UI2.WinForms.Guna2DragControl
+    Friend WithEvents lblAnd As Label
+    Friend WithEvents linkLblTerms As LinkLabel
+    Friend WithEvents lblAgree As Label
+    Friend WithEvents linkLblPrivacy As LinkLabel
 End Class

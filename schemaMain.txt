@@ -1,0 +1,253 @@
+USE jinxDB;
+GO
+
+CREATE TABLE dbo.Users
+(
+    UserID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(150) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(255) NOT NULL,
+    [Role] NVARCHAR(50) NOT NULL
+        DEFAULT 'QA Engineer',
+    CreatedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT CK_Users_Role
+        CHECK ([Role] IN
+        ('QA Engineer', 'Developer', 'Project Manager'))
+);
+GO
+
+CREATE TABLE dbo.Projects
+(
+    ProjectID INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectName NVARCHAR(150) NOT NULL,
+    Description NVARCHAR(1000) NULL,
+    [Status] NVARCHAR(30) NOT NULL
+        DEFAULT 'Active',
+    StartDate DATE NULL,
+    EndDate DATE NULL,
+    CreatedByUserID INT NOT NULL,
+    CreatedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_Projects_Users
+        FOREIGN KEY (CreatedByUserID)
+        REFERENCES dbo.Users(UserID),
+
+    CONSTRAINT CK_Projects_Status
+        CHECK ([Status] IN
+        ('Active', 'Completed', 'On Hold', 'Archived')),
+
+    CONSTRAINT CK_Projects_Dates
+        CHECK (EndDate IS NULL OR StartDate IS NULL
+        OR EndDate >= StartDate)
+);
+GO
+
+CREATE TABLE dbo.ProjectMembers
+(
+    ProjectMemberID INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectID INT NOT NULL,
+    UserID INT NOT NULL,
+    ProjectRole NVARCHAR(50) NOT NULL,
+    JoinedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_ProjectMembers_Projects
+        FOREIGN KEY (ProjectID)
+        REFERENCES dbo.Projects(ProjectID),
+
+    CONSTRAINT FK_ProjectMembers_Users
+        FOREIGN KEY (UserID)
+        REFERENCES dbo.Users(UserID),
+
+    CONSTRAINT UQ_ProjectMembers_Project_User
+        UNIQUE (ProjectID, UserID),
+
+    CONSTRAINT CK_ProjectMembers_Role
+        CHECK (ProjectRole IN
+        ('QA Engineer', 'Developer', 'Project Manager'))
+);
+GO
+
+CREATE TABLE dbo.Sprints
+(
+    SprintID INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectID INT NOT NULL,
+    SprintName NVARCHAR(120) NOT NULL,
+    StartDate DATE NULL,
+    EndDate DATE NULL,
+    [Status] NVARCHAR(20) NOT NULL
+        DEFAULT 'Planned',
+    CreatedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_Sprints_Projects
+        FOREIGN KEY (ProjectID)
+        REFERENCES dbo.Projects(ProjectID),
+
+    CONSTRAINT CK_Sprints_Status
+        CHECK ([Status] IN ('Planned', 'Active', 'Completed')),
+
+    CONSTRAINT CK_Sprints_Dates
+        CHECK (EndDate IS NULL OR StartDate IS NULL
+        OR EndDate >= StartDate)
+);
+GO
+
+CREATE TABLE dbo.Issues
+(
+    IssueID INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectID INT NOT NULL,
+    SprintID INT NULL,
+
+    IssueType NVARCHAR(20) NOT NULL
+        DEFAULT 'Bug',
+
+    Title NVARCHAR(200) NOT NULL,
+    Description NVARCHAR(MAX) NOT NULL,
+
+    StepsToReproduce NVARCHAR(MAX) NULL,
+    ExpectedResult NVARCHAR(MAX) NULL,
+    ActualResult NVARCHAR(MAX) NULL,
+
+    Severity NVARCHAR(20) NOT NULL
+        DEFAULT 'Medium',
+
+    Priority NVARCHAR(20) NOT NULL
+        DEFAULT 'Medium',
+
+    [Status] NVARCHAR(30) NOT NULL
+        DEFAULT 'New',
+
+    ReportedByUserID INT NOT NULL,
+    AssignedToUserID INT NULL,
+
+    ReportedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    UpdatedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    ResolvedAt DATETIME2 NULL,
+
+    CONSTRAINT FK_Issues_Projects
+        FOREIGN KEY (ProjectID)
+        REFERENCES dbo.Projects(ProjectID),
+
+    CONSTRAINT FK_Issues_Sprints
+        FOREIGN KEY (SprintID)
+        REFERENCES dbo.Sprints(SprintID),
+
+    CONSTRAINT FK_Issues_ReportedBy
+        FOREIGN KEY (ReportedByUserID)
+        REFERENCES dbo.Users(UserID),
+
+    CONSTRAINT FK_Issues_AssignedTo
+        FOREIGN KEY (AssignedToUserID)
+        REFERENCES dbo.Users(UserID),
+
+    CONSTRAINT CK_Issues_Type
+        CHECK (IssueType IN ('Task', 'Bug', 'Story')),
+
+    CONSTRAINT CK_Issues_Severity
+        CHECK (Severity IN
+        ('Low', 'Medium', 'High', 'Critical')),
+
+    CONSTRAINT CK_Issues_Priority
+        CHECK (Priority IN
+        ('Low', 'Medium', 'High', 'Urgent')),
+
+    CONSTRAINT CK_Issues_Status
+        CHECK ([Status] IN
+        ('New', 'In Progress', 'Resolved', 'Closed', 'Reopened'))
+);
+GO
+
+CREATE TABLE dbo.TestCases
+(
+    TestCaseID INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectID INT NOT NULL,
+
+    Title NVARCHAR(200) NOT NULL,
+    Description NVARCHAR(1000) NULL,
+
+    Preconditions NVARCHAR(MAX) NULL,
+    TestSteps NVARCHAR(MAX) NOT NULL,
+    ExpectedResult NVARCHAR(MAX) NOT NULL,
+
+    Priority NVARCHAR(20) NOT NULL
+        DEFAULT 'Medium',
+
+    CreatedByUserID INT NOT NULL,
+
+    IsActive BIT NOT NULL
+        DEFAULT 1,
+
+    CreatedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_TestCases_Projects
+        FOREIGN KEY (ProjectID)
+        REFERENCES dbo.Projects(ProjectID),
+
+    CONSTRAINT FK_TestCases_Users
+        FOREIGN KEY (CreatedByUserID)
+        REFERENCES dbo.Users(UserID),
+
+    CONSTRAINT CK_TestCases_Priority
+        CHECK (Priority IN ('Low', 'Medium', 'High'))
+);
+GO
+
+CREATE TABLE dbo.TestRuns
+(
+    TestRunID INT IDENTITY(1,1) PRIMARY KEY,
+
+    TestCaseID INT NOT NULL,
+    ExecutedByUserID INT NOT NULL,
+
+    RelatedIssueID INT NULL,
+
+    TestResult NVARCHAR(20) NOT NULL,
+
+    ActualResult NVARCHAR(MAX) NULL,
+    Notes NVARCHAR(MAX) NULL,
+
+    ExecutedAt DATETIME2 NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_TestRuns_TestCases
+        FOREIGN KEY (TestCaseID)
+        REFERENCES dbo.TestCases(TestCaseID),
+
+    CONSTRAINT FK_TestRuns_Users
+        FOREIGN KEY (ExecutedByUserID)
+        REFERENCES dbo.Users(UserID),
+
+    CONSTRAINT FK_TestRuns_Issues
+        FOREIGN KEY (RelatedIssueID)
+        REFERENCES dbo.Issues(IssueID),
+
+    CONSTRAINT CK_TestRuns_Result
+        CHECK (TestResult IN
+        ('Passed', 'Failed', 'Blocked'))
+);
+GO
+
+CREATE INDEX IX_Issues_Project_Status
+ON dbo.Issues(ProjectID, [Status]);
+
+CREATE INDEX IX_Issues_Project_Severity
+ON dbo.Issues(ProjectID, Severity);
+
+CREATE INDEX IX_Issues_Sprint
+ON dbo.Issues(ProjectID, SprintID);
+
+CREATE INDEX IX_TestCases_Project
+ON dbo.TestCases(ProjectID);
+
+CREATE INDEX IX_TestRuns_TestCase
+ON dbo.TestRuns(TestCaseID);
+GO

@@ -79,6 +79,18 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frmPrivacy.Designer.vb">
+      <DependentUpon>frmPrivacy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPrivacy.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTerms.Designer.vb">
+      <DependentUpon>frmTerms.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTerms.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmLogin.Designer.vb">
       <DependentUpon>FrmLogin.vb</DependentUpon>
     </Compile>
@@ -133,6 +145,12 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmPrivacy.resx">
+      <DependentUpon>frmPrivacy.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTerms.resx">
+      <DependentUpon>frmTerms.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.vb</DependentUpon>
     </EmbeddedResource>

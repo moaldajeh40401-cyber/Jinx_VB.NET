@@ -1,6 +1,9 @@
 ﻿Imports System.Data.SqlClient
 Public Class FrmRegister
-    Private connString As String = "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=JinxDB;Integrated Security=True"
+    'connection string for malik =" Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=JinxDB;Integrated Security=True"'
+    'connection string for dajeh = "Data Source=localhost;Initial Catalog=jinxDB;Integrated Security=True;TrustServerCertificate=True;"'
+    Private connString As String =
+    "Data Source=localhost;Initial Catalog=jinxDB;Integrated Security=True;TrustServerCertificate=True;"
     Private Sub pnlRegister_Paint(sender As Object, e As PaintEventArgs) Handles pnlRegister.Paint
 
     End Sub
@@ -75,7 +78,7 @@ Public Class FrmRegister
                     End If
                 End Using
 
-                Dim sqlInsert As String = "INSERT INTO Users (FullName, Email, Password, Role) VALUES (@Name, @Email, @Pwd, @Role)"
+                Dim sqlInsert As String = "INSERT INTO Users (FullName, Email, password, Role) VALUES (@Name, @Email, @Pwd, @Role)"
                 Using cmdInsert As New SqlCommand(sqlInsert, conn)
                     cmdInsert.Parameters.AddWithValue("@Name", strName)
                     cmdInsert.Parameters.AddWithValue("@Email", strEmail)
@@ -100,5 +103,19 @@ Public Class FrmRegister
 
     Private Sub txtRegPwd_IconRightClick(sender As Object, e As EventArgs) Handles txtRegPwd.IconRightClick
         txtRegPwd.UseSystemPasswordChar = Not txtRegPwd.UseSystemPasswordChar
+    End Sub
+
+    Private Sub linkLblTerms_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles linkLblTerms.LinkClicked
+        FrmTerms.Show()
+        Me.Hide()
+
+
+
+    End Sub
+
+    Private Sub linkLblPrivacy_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles linkLblPrivacy.LinkClicked
+        frmPrivacy.Show()
+        Me.Hide()
+
     End Sub
 End Class
